@@ -80,7 +80,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l2"><a class="reference internal" href="../systems/optitrack.html">OptiTrack (Motive)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../systems/vicon.html">Vicon (Nexus, Tracker, Shogun)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../systems/qualisys.html">Qualisys (QTM)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../systems/nokov.html">Nokov (XINGYING)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../systems/nokov.html">NOKOV (XINGYING)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../systems/gazebo.html">Gazebo</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../systems/simulated.html">Simulated system</a></li>
 </ul>
@@ -126,6 +126,18 @@ data-aria-dark="Switch to auto color mode">
     <span class="mocap4r2-repo-text">
       <span class="mocap4r2-repo-label">MOCAP4ROS2 core and tools</span>
       <span class="mocap4r2-repo-name">mocap4r2</span>
+      <span class="mocap4r2-repo-count">
+        <iconify-icon icon="lucide:star"></iconify-icon><strong data-stars>–</strong>
+        <iconify-icon icon="lucide:git-fork"></iconify-icon><strong data-forks>–</strong>
+      </span>
+    </span>
+  </a>
+  <a class="mocap4r2-repo"
+     href="https://github.com/NOKOV-MOCAP/mocap4ros2_nokov/tree/v2.0" data-repo="mocap4ros2_nokov">
+    <iconify-icon icon="simple-icons:github" class="mocap4r2-repo-icon"></iconify-icon>
+    <span class="mocap4r2-repo-text">
+      <span class="mocap4r2-repo-label">NOKOV</span>
+      <span class="mocap4r2-repo-name">mocap4ros2_nokov</span>
       <span class="mocap4r2-repo-count">
         <iconify-icon icon="lucide:star"></iconify-icon><strong data-stars>–</strong>
         <iconify-icon icon="lucide:git-fork"></iconify-icon><strong data-forks>–</strong>
@@ -272,14 +284,21 @@ data-aria-dark="Switch to auto color mode">
 <td><p>binary</p></td>
 <td><p>source</p></td>
 </tr>
-<tr class="row-odd"><td><p>OptiTrack, Vicon, Qualisys drivers</p></td>
+<tr class="row-odd"><td><p>OptiTrack, Vicon, Qualisys binary drivers</p></td>
 <td><p>binary</p></td>
 <td><p>binary</p></td>
 <td><p>binary</p></td>
 <td><p>binary</p></td>
 <td><p>source</p></td>
 </tr>
-<tr class="row-even"><td><p>Gazebo plugin</p></td>
+<tr class="row-even"><td><p>NOKOV driver (source only)</p></td>
+<td><p>source</p></td>
+<td><p>source</p></td>
+<td><p>source</p></td>
+<td><p>source</p></td>
+<td><p>source</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gazebo plugin</p></td>
 <td><p>—</p></td>
 <td><p>binary</p></td>
 <td><p>binary</p></td>
@@ -302,6 +321,7 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="4"><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-<span class="nv">$ROS_DISTRO</span>-mocap4r2-gz-plugin<span class="w">          </span><span class="c1"># Gazebo (Jazzy and newer)</span>
 </span></pre></div>
 </div>
+<p>The NOKOV driver is built from source; see <a class="reference internal" href="../systems/nokov.html"><span class="doc">NOKOV (XINGYING)</span></a> for its instructions.</p>
 <p>Ground truth and human motion tools:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-<span class="nv">$ROS_DISTRO</span>-mocap4r2-robot-gt<span class="w"> </span>ros-<span class="nv">$ROS_DISTRO</span>-mocap4r2-gt-tools<span class="w"> </span><span class="se">\</span>
 </span><span data-line="2"><span class="w">    </span>ros-<span class="nv">$ROS_DISTRO</span>-mocap4r2-motion-tools
@@ -322,7 +342,7 @@ data-aria-dark="Switch to auto color mode">
 </div>
 <p>The Vicon and Qualisys SDKs are included in their repositories (both are MIT licensed).
 For OptiTrack, see <a class="reference internal" href="../systems/optitrack.html"><span class="doc">OptiTrack (Motive)</span></a> to choose between the open NatNet
-implementation (included) and the official NatNet SDK (installed separately).</p>
+implementation (included) and the official NatNet SDK (installed separately). The NOKOV driver and its XINGYING SDK are included in the repository (BSD 3-Clause licensed).</p>
 </section>
 <section id="check-the-installation">
 <h2>Check the installation<a class="headerlink" href="#check-the-installation" title="Link to this heading">#</a></h2>

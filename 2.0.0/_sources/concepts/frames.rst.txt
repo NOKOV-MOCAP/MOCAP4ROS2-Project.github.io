@@ -14,6 +14,9 @@ software:
 * Qualisys QTM uses the up axis of its calibration; the driver reads it
   (``up_axis: auto``) and converts any of ±X, ±Y, ±Z.
 * Vicon is already Z-up; the driver converts millimetres to metres.
+* NOKOV XINGYING streams Z-up by default: set ``up_axis: z`` (the default). If
+XINGYING is configured to stream Y-up data, set ``up_axis: y`` and the driver
+rotates positions and orientations to Z-up.
 
 The frame of the data is the ``frame_id`` parameter of each driver (``mocap`` by
 default): the world frame of the mocap room.
