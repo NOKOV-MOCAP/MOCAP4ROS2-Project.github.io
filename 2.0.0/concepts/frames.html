@@ -275,6 +275,9 @@ driver rotates positions and orientations to Z-up. If Motive streams Z-up, set
 <li><p>Qualisys QTM uses the up axis of its calibration; the driver reads it
 (<code class="docutils literal notranslate"><span class="pre">up_axis:</span> <span class="pre">auto</span></code>) and converts any of ±X, ±Y, ±Z.</p></li>
 <li><p>Vicon is already Z-up; the driver converts millimetres to metres.</p></li>
+<li><p>NOKOV XINGYING streams Z-up by default: set <code class="docutils literal notranslate"><span class="pre">up_axis:</span> <span class="pre">z</span></code> (the default). If
+XINGYING is configured to stream Y-up data, set <code class="docutils literal notranslate"><span class="pre">up_axis:</span> <span class="pre">y</span></code> and the driver
+rotates positions and orientations to Z-up.</p></li>
 </ul>
 <p>The frame of the data is the <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> parameter of each driver (<code class="docutils literal notranslate"><span class="pre">mocap</span></code> by
 default): the world frame of the mocap room.</p>
