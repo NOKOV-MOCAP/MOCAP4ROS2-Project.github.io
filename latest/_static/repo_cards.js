@@ -7,7 +7,8 @@
   };
   document.querySelectorAll('.mocap4r2-repo[data-repo]').forEach((card) => {
     const repo = card.dataset.repo;
-    const key = `mocap4r2/repo/${repo}`;
+    const [owner] = new URL(card.href).pathname.split('/').filter(Boolean);
+    const key = `mocap4r2/repo/${owner}/${repo}`;
     try {
       const cached = sessionStorage.getItem(key);
       if (cached) {
@@ -15,8 +16,13 @@
         return;
       }
     } catch (e) { /* storage unavailable */ }
-    fetch(`https://api.github.com/repos/MOCAP4ROS2-Project/${repo}`)
-      .then((r) => (r.ok ? r.json() : null))
+    fetch(`https://api.github.com/repos/${owner}/${repo}`)
+      .then((r) => {
+        if (!r.ok) {
+          throw new Error(`GitHub API request failed for ${owner}/${repo}: ${r.status}`);
+        }
+        return r.json();
+      })
       .then((d) => {
         if (!d) {
           return;
@@ -27,6 +33,6 @@
           sessionStorage.setItem(key, JSON.stringify(s));
         } catch (e) { /* storage unavailable */ }
       })
-      .catch(() => {});
+      .catch((e) => console.error(e));
   });
 })();
